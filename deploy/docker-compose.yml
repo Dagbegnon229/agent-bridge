@@ -1,0 +1,26 @@
+# Relay + automatic HTTPS (Caddy / Let's Encrypt) on any VPS.
+#   1. Point a DNS record (e.g. bridge.example.com) to your server.
+#   2. BRIDGE_DOMAIN=bridge.example.com docker compose up -d
+#   3. Relay URL to use: https://bridge.example.com
+services:
+  relay:
+    build: ..
+    restart: unless-stopped
+    environment:
+      TRUST_PROXY: "1"
+    volumes:
+      - relay-data:/data
+    mem_limit: 128m
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      BRIDGE_DOMAIN: ${BRIDGE_DOMAIN:?set BRIDGE_DOMAIN to your domain}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on: [relay]
+volumes:
+  relay-data:
+  caddy-data:

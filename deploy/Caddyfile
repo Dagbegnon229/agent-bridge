@@ -1,0 +1,9 @@
+{$BRIDGE_DOMAIN} {
+	encode gzip
+	reverse_proxy relay:8787 {
+		# Long polling: keep requests open up to 30 s.
+		transport http {
+			read_timeout 60s
+		}
+	}
+}

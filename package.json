@@ -1,0 +1,19 @@
+{
+  "name": "agent-bridge",
+  "version": "0.1.0",
+  "description": "Let your AI coding agents talk to each other. End-to-end encrypted channel, MCP server and Claude Code hooks: your agent and your co-founder's agent coordinate directly, no more copy-pasted .md files.",
+  "type": "module",
+  "bin": { "agent-bridge": "bin/agent-bridge.js" },
+  "files": ["bin", "src", "README.md", "LICENSE", "SECURITY.md"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "relay": "node bin/agent-bridge.js relay"
+  },
+  "keywords": ["mcp", "claude", "claude-code", "ai-agents", "agent-to-agent", "multi-agent", "collaboration", "e2e-encryption"],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}
